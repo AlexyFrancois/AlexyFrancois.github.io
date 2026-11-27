@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexy François</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal page for recruiters: confident, clean, technical
+   IDEA   the 42 "holy graph": projects as nodes on concentric rings, lit when done
+   PICTURE that graph drawn large in the hero, done / in progress / planned
+   COLOUR deep forest green field, white, one sharp yellow (same as the CV)
+   TYPE   Space Grotesk 700 + Inter
+   LAYOUT hero = green band, text left + graph right; stacks to text, graph on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1813);--ink:light-dark(#14201b,#e6efe9);--soft:light-dark(#4d5a54,#a9bab1);--line:light-dark(#dfe5e1,#23362d);--panel:light-dark(#f3f6f4,#13241c);--green:#123b2e;--green2:#1d5642;--yel:#f2c230;--onG:#eaf1ed}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:var(--onG);padding:12px max(5vw,16px);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+nav b{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--green);color:var(--onG)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02}
+.role{font-size:19px;margin:12px 0 20px;color:#cfe0d7}
+.pill{display:inline-block;background:var(--yel);color:var(--green);font-weight:600;border-radius:999px;padding:6px 14px}
+.lead{max-width:52ch;margin:22px 0 26px;color:#d8e6de}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #ffffff40;text-decoration:none;font-weight:600}
+.btn.main{background:var(--yel);color:var(--green);border-color:var(--yel)}
+.btn:hover{border-color:var(--yel)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#cfe0d7;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:60ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 11px;font-size:14px}
+.tags .next{border-style:dashed;color:var(--soft)}
+.tags .wip{border-color:var(--yel);border-width:2px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.proj{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.proj header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.proj h3{font-size:20px}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.st.done{background:var(--green);color:var(--onG)}
+.st.wip{background:var(--yel);color:var(--green)}
+.st.plan{border:1px dashed var(--soft);color:var(--soft)}
+.proj p{margin:0;color:var(--soft)}
+.proj .tags span{font-size:13px}
+.alt{background:var(--panel)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.when{color:var(--soft);font-weight:500}
+.job h3{font-size:20px}
+.job .co{color:var(--soft);margin:2px 0 10px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.edu{list-style:none;margin:0;padding:0}
+.edu li{padding:14px 0;border-top:1px solid var(--line)}
+.edu li:first-child{border-top:0}
+.edu b{display:block;font-size:17px}
+.edu span{color:var(--soft)}
+.lang{display:grid;gap:12px}
+.lang div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.lang span{color:var(--soft)}
+footer{background:var(--green);color:var(--onG)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer h2{color:#fff}
+footer p{color:#cfe0d7;margin:6px 0 0}
+@media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:4px 16px}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigation principale"><div class="wrap">
+  <b>Alexy François</b>
+  <a href="#competences">Compétences</a>
+  <a href="#projets">Projets</a>
+  <a href="#experience">Expérience</a>
+  <a href="#formation">Formation</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Alexy François</h1>
+    <p class="role">Étudiant en informatique à l'École 42 Paris · systèmes, réseaux et sécurité</p>
+    <span class="pill">Recherche une alternance · juin 2027</span>
+    <p class="lead">Je prépare le Titre RNCP 39774 « Expert en architecture informatique » (niveau 7, Bac+5) à l'École 42, après une Licence d'informatique en administration des systèmes et réseaux. Je programme surtout en C et en C++ et je travaille au quotidien sous Linux. J'ai aussi passé un an en support informatique chez Catalina Marketing.</p>
+    <div class="links">
+      <a class="btn main" href="#contact">Me contacter</a>
+      <a class="btn" href="https://github.com/AlexyFrancois"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/alexy-francois"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+  <div>
+    <div class="fig"><svg id="graph" role="img" aria-label="Parcours École 42 : projets validés, en cours et prévus, disposés en cercles du premier au dernier"></svg></div>
+    <div class="legend"><span><i style="background:#f2c230"></i>Validé</span><span><i style="background:#eaf1ed"></i>En cours</span><span><i style="border:2px dashed #8fb3a2"></i>Prévu avant juin 2027</span></div>
+  </div>
+</div></header>
+
+<section id="competences" class="band"><div class="wrap">
+  <h2>Compétences</h2>
+  <p class="sub">Ce que j'utilise dans mes projets. Les compétences encadrées en jaune sont en cours d'acquisition, celles en pointillés viendront avec les projets prévus d'ici juin 2027.</p>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<section id="projets" class="band alt"><div class="wrap">
+  <h2>Projets</h2>
+  <p class="sub">Projets du tronc commun de l'École 42, réalisés en C et C++ avec des règles strictes : norme de code, aucune fuite mémoire, correction par les pairs.</p>
+  <div class="projects" id="plist"></div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+  <h2>Expérience</h2>
+  <p class="sub">Un an de support informatique, et des emplois qui m'ont appris la relation client et la rigueur.</p>
+  <div class="job">
+    <div class="when">avril 2024 – juin 2025</div>
+    <div>
+      <h3>Technicien Helpdesk</h3>
+      <div class="co">Catalina Marketing</div>
+      <ul>
+        <li>Traitement des tickets générés automatiquement sur les imprimantes de bons d'achat et les serveurs qui les pilotent.</li>
+        <li>Support téléphonique des magasins, sur alerte ou à leur demande : guidage pas à pas pour débourrer une imprimante ou redémarrer serveurs et imprimantes.</li>
+        <li>Connexion en SSH aux serveurs des magasins (Windows, puis Linux après leur migration) : scripts de nettoyage et commandes de redémarrage.</li>
+        <li>Envoi de techniciens sur site quand le problème ne pouvait pas être résolu à distance.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">février – juillet 2023</div>
+    <div><h3>Monteur-Vendeur</h3><div class="co">Carter-Cash, Sainte-Geneviève-des-Bois · CDI</div><ul><li>Relation client, conseil et gestion du stress en période d'affluence.</li></ul></div>
+  </div>
+  <div class="job">
+    <div class="when">novembre – décembre 2022</div>
+    <div><h3>Préparateur de commandes</h3><div class="co">Leader Interim, Corbeil-Essonnes · intérim</div><ul><li>Rigueur et concentration en préparation de commandes.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="formation" class="band alt"><div class="wrap cols">
+  <div>
+    <h2>Formation</h2>
+    <ul class="edu">
+      <li><b>Titre RNCP 39774 · Expert en architecture informatique</b><span>École 42 Paris · niveau 7 (Bac+5) · en cours</span></li>
+      <li><b>Master Architecte Technique en Informatique et Réseaux</b><span>CFA INSTA, Paris · septembre 2023, formation non terminée</span></li>
+      <li><b>Licence Informatique, Administration des Systèmes et Réseaux</b><span>Université d'Évry Paris-Saclay · 2019 – 2022 · réseau de machines virtuelles VMware, serveur Windows 2016 avec Active Directory</span></li>
+      <li><b>Baccalauréat Scientifique</b><span>Lycée Marie Laurencin, Mennecy · 2019</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Langues</h2>
+    <div class="lang" style="margin-top:20px">
+      <div><b>Français</b><span>langue maternelle</span></div>
+      <div><b>Anglais</b><span>B2 · TOEIC 855</span></div>
+      <div><b>Japonais</b><span>débutant</span></div>
+    </div>
+    <h2 style="margin-top:36px;font-size:24px">En dehors du code</h2>
+    <p class="sub" style="margin-top:8px">Tennis en compétition, échecs, batterie et guitare, escalade, lecture, finance.</p>
+  </div>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+  <div>
+    <h2>Travaillons ensemble</h2>
+    <p>Disponible en alternance à partir de juin 2027 · basé à Marseille</p>
+    <p>alexy.francois@protonmail.com</p>
+  </div>
+  <div class="links">
+    <a class="btn main" href="mailto:alexy.francois@protonmail.com">M'écrire</a>
+    <a class="btn" href="https://github.com/AlexyFrancois">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/alexy-francois">LinkedIn</a>
+  </div>
+</div></footer>
+
+<script>
+{
+/* ===================== MA PROGRESSION =====================
+   Pour mettre à jour : change seulement le mot après s:
+     'done' = validé · 'wip' = en cours · 'plan' = prévu
+   Le graphe, les fiches projets et les compétences suivent seuls.
+   ========================================================== */
+const P=[
+ {n:'Minishell',r:3,a:120,s:'done',d:"Shell complet en C : tokenisation, quotes, expansion de variables, heredoc, signaux. Sans fuite mémoire. En binôme.",t:['C','Processus','Parsing']},
+ {n:'Philosophers',r:3,a:250,s:'done',d:"Problème des philosophes : synchronisation de threads avec des mutex, analysée avec Helgrind.",t:['C','Threads','Mutex']},
+ {n:'Born2beroot',r:1,a:200,s:'done',d:"Serveur virtualisé sécurisé : partitionnement chiffré, SSH, pare-feu, politique de mots de passe et sudo.",t:['Linux','Sécurité','VM']},
+ {n:'NetPractice',r:4,a:235,s:'done',d:"Configuration de réseaux : adressage IP, sous-réseaux, masques et tables de routage.",t:['Réseaux','TCP/IP']},
+ {n:'C++ 00–04',r:4,a:60,s:'done',d:"Programmation orientée objet en C++98 : classes, héritage, polymorphisme.",t:['C++98','POO']},
+ {n:'cub3D',r:4,a:160,s:'wip',d:"Moteur de rendu 3D par raycasting avec MiniLibX, à la manière de Wolfenstein 3D.",t:['C','Graphisme','Maths']},
+ {n:'push_swap',r:2,a:150,s:'done',d:"Tri d'une pile avec un jeu d'opérations limité, en minimisant le nombre de coups.",t:['C','Algorithmes']},
+ {n:'minitalk',r:2,a:30,s:'done',d:"Communication entre deux processus avec les seuls signaux UNIX.",t:['C','Signaux']},
+ {n:'so_long',r:2,a:330,s:'done',d:"Petit jeu 2D avec MiniLibX : lecture de carte, rendu et déplacements.",t:['C','MiniLibX']},
+ {n:'ft_printf',r:1,a:330,s:'done',d:"Réimplémentation de printf avec arguments variables.",t:['C']},
+ {n:'get_next_line',r:1,a:80,s:'done',d:"Lecture ligne par ligne d'un descripteur de fichier avec un tampon.",t:['C','Fichiers']},
+ {n:'Libft',r:0,a:0,s:'done',d:"Bibliothèque C réimplémentant les fonctions standard, réutilisée dans tous les projets.",t:['C']},
+ {n:'C++ 05–09',r:5,a:20,s:'plan',d:"Exceptions, templates et conteneurs de la STL.",t:['C++98','STL']},
+ {n:'Inception',r:5,a:300,s:'plan',d:"Infrastructure de services avec Docker Compose : Nginx, WordPress, MariaDB.",t:['Docker','Nginx']},
+ {n:'ft_irc',r:5,a:170,s:'plan',d:"Serveur IRC en C++ : sockets TCP et multiplexage des connexions.",t:['C++','Sockets']},
+ {n:'ft_transcendence',r:6,a:100,s:'plan',d:"Application web full-stack de jeu en ligne, projet final du tronc commun.",t:['Web','Équipe']}
+];
+/* Compétences : chacune nomme d'où elle vient.
+   'acquis' = déjà maîtrisée (Licence, Catalina…) ; sinon le nom exact d'un projet ci-dessus.
+   Elle s'affiche pleine si une source est 'acquis' ou un projet 'done',
+   encadrée en jaune si sa meilleure source est 'wip', en pointillés si 'plan'. */
+const SK={
+ 'Langages':[['C','acquis'],['C++98','C++ 00–04'],['Bash','acquis'],['Exceptions et templates','C++ 05–09'],['STL','C++ 05–09']],
+ 'Systèmes':[['Linux','acquis'],['Windows','acquis'],['Active Directory','acquis'],['VMware','acquis'],['Sécurisation de serveur','Born2beroot'],['Docker','Inception'],['Docker Compose','Inception'],['Nginx','Inception'],['MariaDB','Inception']],
+ 'Réseaux':[['TCP/IP','acquis'],['DNS','acquis'],['DHCP','acquis'],['Sous-réseaux','NetPractice'],['Routage','NetPractice'],['SSH','acquis'],['Wireshark','acquis'],['Sockets','ft_irc']],
+ 'Programmation système':[['Processus et signaux','Minishell'],['Threads et mutex','Philosophers'],['Parsing','Minishell'],['Raycasting','cub3D'],['Développement web','ft_transcendence']],
+ 'Outils':[['Git','acquis'],['Valgrind','acquis'],['Helgrind','Philosophers'],['nvim','acquis']]
+};
+const lab={done:'Validé',wip:'En cours',plan:'Prévu'};
+const rank={done:0,wip:1,plan:2};
+const stOf=n=>n==='acquis'?'done':(P.find(p=>p.n===n)||{s:'plan'}).s;
+const best=src=>[].concat(src).map(stOf).sort((a,b)=>rank[a]-rank[b])[0];
+const cls={done:'',wip:'wip',plan:'next'};
+const order=['done','wip','plan'];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('skills').innerHTML=Object.entries(SK).map(([cat,arr])=>{const items=arr.map(([n,src])=>({n,s:best(src)})).sort((a,b)=>rank[a.s]-rank[b.s]);return `<div class="card"><h3>${esc(cat)}</h3><div class="tags">${items.map(i=>`<span class="${cls[i.s]}"${i.s==='done'?'':` title="${lab[i.s]}"`}>${esc(i.n)}</span>`).join('')}</div></div>`}).join('');
+const list=[...P].sort((a,b)=>order.indexOf(a.s)-order.indexOf(b.s)||b.r-a.r);
+document.getElementById('plist').innerHTML=list.map(p=>`<article class="proj"><header><h3>${esc(p.n)}</h3><span class="st ${p.s}">${lab[p.s]}</span></header><p>${esc(p.d)}</p><div class="tags">${p.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+
+const s=document.getElementById('graph');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const cx=W/2,cy=H/2,R=Math.min(W,H)/2-34,step=R/6,small=W<420;
+  let g='';
+  for(let i=1;i<=6;i++){const dash=i>=5?' stroke-dasharray="4 6"':'';g+=`<circle cx="${cx}" cy="${cy}" r="${(i*step).toFixed(1)}" fill="none" stroke="#ffffff" stroke-opacity="${i>=5?.18:.28}"${dash}/>`}
+  const nodes=P.map(p=>{const ang=(p.a-90)*Math.PI/180,rr=p.r*step;return{...p,x:cx+rr*Math.cos(ang),y:cy+rr*Math.sin(ang)}});
+  const nr=small?7:10;
+  for(const p of nodes){if(p.r)g+=`<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#ffffff" stroke-opacity=".07"/>`}
+  for(const p of nodes){
+    const r=p.r===0?nr+6:nr;
+    if(p.s==='done')g+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#f2c230"/>`;
+    else if(p.s==='wip')g+=`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${r+6}" fill="none" stroke="#eaf1ed" stroke-opacity=".5" style="animation:pl 2.4s ease-in-out infinite;transform-origin:${p.x}px ${p.y}px"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#eaf1ed"/>`;
+    else g+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#123b2e" stroke="#8fb3a2" stroke-width="2" stroke-dasharray="3 3"/>`;
+    const below=p.y>=cy-2;const ty=p.r===0?p.y+r+17:(below?p.y+r+16:p.y-r-8);
+    let anchor='middle';if(p.x<cx-R*.55)anchor='start';if(p.x>cx+R*.55)anchor='end';
+    const tx=anchor==='start'?p.x-r:anchor==='end'?p.x+r:p.x;
+    g+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="${small?11:13}" font-family="Inter,sans-serif" font-weight="${p.s==='plan'?400:600}" fill="${p.s==='plan'?'#a9c6b8':'#ffffff'}" stroke="#123b2e" stroke-width="4" paint-order="stroke">${esc(p.n)}</text>`;
+  }
+  s.innerHTML=`<style>@keyframes pl{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.35);opacity:.2}}@media(prefers-reduced-motion:reduce){.pulse{animation:none!important}}</style>`+g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
