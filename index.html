@@ -39,7 +39,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .btn:hover{border-color:var(--yel)}
 .btn:focus-visible,nav a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .btn svg{width:18px;height:18px}
-.fig{position:relative;min-height:440px}
+.fig{position:relative;min-height:460px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#cfe0d7;margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -198,22 +198,22 @@ footer p{color:#cfe0d7;margin:6px 0 0}
    Le graphe, les fiches projets et les compétences suivent seuls.
    ========================================================== */
 const P=[
- {n:'Minishell',r:3,a:120,s:'done',d:"Shell complet en C : tokenisation, quotes, expansion de variables, heredoc, signaux. Sans fuite mémoire. En binôme.",t:['C','Processus','Parsing']},
- {n:'Philosophers',r:3,a:250,s:'done',d:"Problème des philosophes : synchronisation de threads avec des mutex, analysée avec Helgrind.",t:['C','Threads','Mutex']},
- {n:'Born2beroot',r:1,a:200,s:'done',d:"Serveur virtualisé sécurisé : partitionnement chiffré, SSH, pare-feu, politique de mots de passe et sudo.",t:['Linux','Sécurité','VM']},
- {n:'NetPractice',r:4,a:235,s:'done',d:"Configuration de réseaux : adressage IP, sous-réseaux, masques et tables de routage.",t:['Réseaux','TCP/IP']},
- {n:'C++ 00–04',r:4,a:60,s:'done',d:"Programmation orientée objet en C++98 : classes, héritage, polymorphisme.",t:['C++98','POO']},
- {n:'cub3D',r:4,a:160,s:'wip',d:"Moteur de rendu 3D par raycasting avec MiniLibX, à la manière de Wolfenstein 3D.",t:['C','Graphisme','Maths']},
- {n:'push_swap',r:2,a:150,s:'done',d:"Tri d'une pile avec un jeu d'opérations limité, en minimisant le nombre de coups.",t:['C','Algorithmes']},
- {n:'minitalk',r:2,a:30,s:'done',d:"Communication entre deux processus avec les seuls signaux UNIX.",t:['C','Signaux']},
- {n:'so_long',r:2,a:330,s:'done',d:"Petit jeu 2D avec MiniLibX : lecture de carte, rendu et déplacements.",t:['C','MiniLibX']},
- {n:'ft_printf',r:1,a:330,s:'done',d:"Réimplémentation de printf avec arguments variables.",t:['C']},
- {n:'get_next_line',r:1,a:80,s:'done',d:"Lecture ligne par ligne d'un descripteur de fichier avec un tampon.",t:['C','Fichiers']},
+ {n:'Minishell',r:3,a:96,s:'done',d:"Shell complet en C : tokenisation, quotes, expansion de variables, heredoc, signaux. Sans fuite mémoire. En binôme.",t:['C','Processus','Parsing']},
+ {n:'Philosophers',r:3,a:216,s:'done',d:"Problème des philosophes : synchronisation de threads avec des mutex, analysée avec Helgrind.",t:['C','Threads','Mutex']},
+ {n:'Born2beroot',r:1,a:240,s:'done',d:"Serveur virtualisé sécurisé : partitionnement chiffré, SSH, pare-feu, politique de mots de passe et sudo.",t:['Linux','Sécurité','VM']},
+ {n:'NetPractice',r:4,a:264,s:'done',d:"Configuration de réseaux : adressage IP, sous-réseaux, masques et tables de routage.",t:['Réseaux','TCP/IP']},
+ {n:'C++ 00–04',r:4,a:24,s:'done',d:"Programmation orientée objet en C++98 : classes, héritage, polymorphisme.",t:['C++98','POO']},
+ {n:'cub3D',r:4,a:144,s:'wip',d:"Moteur de rendu 3D par raycasting avec MiniLibX, à la manière de Wolfenstein 3D.",t:['C','Graphisme','Maths']},
+ {n:'push_swap',r:2,a:168,s:'done',d:"Tri d'une pile avec un jeu d'opérations limité, en minimisant le nombre de coups.",t:['C','Algorithmes']},
+ {n:'minitalk',r:2,a:48,s:'done',d:"Communication entre deux processus avec les seuls signaux UNIX.",t:['C','Signaux']},
+ {n:'so_long',r:2,a:288,s:'done',d:"Petit jeu 2D avec MiniLibX : lecture de carte, rendu et déplacements.",t:['C','MiniLibX']},
+ {n:'ft_printf',r:1,a:0,s:'done',d:"Réimplémentation de printf avec arguments variables.",t:['C']},
+ {n:'get_next_line',r:1,a:120,s:'done',d:"Lecture ligne par ligne d'un descripteur de fichier avec un tampon.",t:['C','Fichiers']},
  {n:'Libft',r:0,a:0,s:'done',d:"Bibliothèque C réimplémentant les fonctions standard, réutilisée dans tous les projets.",t:['C']},
- {n:'C++ 05–09',r:5,a:20,s:'plan',d:"Exceptions, templates et conteneurs de la STL.",t:['C++98','STL']},
- {n:'Inception',r:5,a:300,s:'plan',d:"Infrastructure de services avec Docker Compose : Nginx, WordPress, MariaDB.",t:['Docker','Nginx']},
- {n:'ft_irc',r:5,a:170,s:'plan',d:"Serveur IRC en C++ : sockets TCP et multiplexage des connexions.",t:['C++','Sockets']},
- {n:'ft_transcendence',r:6,a:100,s:'plan',d:"Application web full-stack de jeu en ligne, projet final du tronc commun.",t:['Web','Équipe']}
+ {n:'C++ 05–09',r:5,a:312,s:'plan',d:"Exceptions, templates et conteneurs de la STL.",t:['C++98','STL']},
+ {n:'Inception',r:5,a:192,s:'plan',d:"Infrastructure de services avec Docker Compose : Nginx, WordPress, MariaDB.",t:['Docker','Nginx']},
+ {n:'ft_irc',r:5,a:72,s:'plan',d:"Serveur IRC en C++ : sockets TCP et multiplexage des connexions.",t:['C++','Sockets']},
+ {n:'ft_transcendence',r:6,a:336,s:'plan',d:"Application web full-stack de jeu en ligne, projet final du tronc commun.",t:['Web','Équipe']}
 ];
 /* Compétences : chacune nomme d'où elle vient.
    'acquis' = déjà maîtrisée (Licence, Catalina…) ; sinon le nom exact d'un projet ci-dessus.
@@ -240,21 +240,22 @@ document.getElementById('plist').innerHTML=list.map(p=>`<article class="proj"><h
 const s=document.getElementById('graph');
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const cx=W/2,cy=H/2,R=Math.min(W,H)/2-34,step=R/6,small=W<420;
+  const small=W<440,cx=W/2,cy=H/2,R=Math.max(90,Math.min(W/2-(small?62:78),H/2-26)),step=R/6;
   let g='';
   for(let i=1;i<=6;i++){const dash=i>=5?' stroke-dasharray="4 6"':'';g+=`<circle cx="${cx}" cy="${cy}" r="${(i*step).toFixed(1)}" fill="none" stroke="#ffffff" stroke-opacity="${i>=5?.18:.28}"${dash}/>`}
   const nodes=P.map(p=>{const ang=(p.a-90)*Math.PI/180,rr=p.r*step;return{...p,x:cx+rr*Math.cos(ang),y:cy+rr*Math.sin(ang)}});
-  const nr=small?7:10;
+  const nr=small?6:8;
   for(const p of nodes){if(p.r)g+=`<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#ffffff" stroke-opacity=".07"/>`}
   for(const p of nodes){
     const r=p.r===0?nr+6:nr;
     if(p.s==='done')g+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#f2c230"/>`;
     else if(p.s==='wip')g+=`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${r+6}" fill="none" stroke="#eaf1ed" stroke-opacity=".5" style="animation:pl 2.4s ease-in-out infinite;transform-origin:${p.x}px ${p.y}px"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#eaf1ed"/>`;
     else g+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#123b2e" stroke="#8fb3a2" stroke-width="2" stroke-dasharray="3 3"/>`;
-    const below=p.y>=cy-2;const ty=p.r===0?p.y+r+17:(below?p.y+r+16:p.y-r-8);
-    let anchor='middle';if(p.x<cx-R*.55)anchor='start';if(p.x>cx+R*.55)anchor='end';
-    const tx=anchor==='start'?p.x-r:anchor==='end'?p.x+r:p.x;
-    g+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="${small?11:13}" font-family="Inter,sans-serif" font-weight="${p.s==='plan'?400:600}" fill="${p.s==='plan'?'#a9c6b8':'#ffffff'}" stroke="#123b2e" stroke-width="4" paint-order="stroke">${esc(p.n)}</text>`;
+    const t=(p.a-90)*Math.PI/180,c=Math.cos(t),sn=Math.sin(t),gap=r+5;
+    let anchor='middle',tx=p.x,ty=p.y;
+    if(p.r===0){ty=p.y+r+15}
+    else{tx=p.x+c*gap;ty=p.y+sn*gap+4+(Math.abs(c)<.35?sn*8:0);anchor=c>.35?'start':c<-.35?'end':'middle'}
+    g+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="${small?11:12.5}" font-family="Inter,sans-serif" font-weight="${p.s==='plan'?400:600}" fill="${p.s==='plan'?'#a9c6b8':'#ffffff'}" stroke="#123b2e" stroke-width="4" paint-order="stroke">${esc(p.n)}</text>`;
   }
   s.innerHTML=`<style>@keyframes pl{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.35);opacity:.2}}@media(prefers-reduced-motion:reduce){.pulse{animation:none!important}}</style>`+g;
 };
